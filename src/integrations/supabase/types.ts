@@ -793,6 +793,145 @@ export type Database = {
           },
         ]
       }
+      invoice_items: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          invoice_id: string
+          location_name: string | null
+          quantity: number
+          sort_order: number
+          total_ore: number
+          unit_price_ore: number
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          id?: string
+          invoice_id: string
+          location_name?: string | null
+          quantity?: number
+          sort_order?: number
+          total_ore?: number
+          unit_price_ore?: number
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          invoice_id?: string
+          location_name?: string | null
+          quantity?: number
+          sort_order?: number
+          total_ore?: number
+          unit_price_ore?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoice_items_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoices: {
+        Row: {
+          billing_mode: string
+          created_at: string
+          currency: string
+          due_date: string
+          ehf_url: string | null
+          id: string
+          internal_note: string | null
+          invoice_number: string | null
+          issue_date: string
+          last_reminder_at: string | null
+          location_name: string | null
+          notes: string | null
+          paid_at: string | null
+          pdf_url: string | null
+          period_end: string
+          period_start: string
+          reminder_count: number
+          reminder_fee_ore: number
+          sent_at: string | null
+          status: string
+          subtotal_ore: number
+          tenant_id: string
+          total_ore: number
+          updated_at: string
+          vat_ore: number
+          vat_rate: number
+        }
+        Insert: {
+          billing_mode?: string
+          created_at?: string
+          currency?: string
+          due_date?: string
+          ehf_url?: string | null
+          id?: string
+          internal_note?: string | null
+          invoice_number?: string | null
+          issue_date?: string
+          last_reminder_at?: string | null
+          location_name?: string | null
+          notes?: string | null
+          paid_at?: string | null
+          pdf_url?: string | null
+          period_end: string
+          period_start: string
+          reminder_count?: number
+          reminder_fee_ore?: number
+          sent_at?: string | null
+          status?: string
+          subtotal_ore?: number
+          tenant_id: string
+          total_ore?: number
+          updated_at?: string
+          vat_ore?: number
+          vat_rate?: number
+        }
+        Update: {
+          billing_mode?: string
+          created_at?: string
+          currency?: string
+          due_date?: string
+          ehf_url?: string | null
+          id?: string
+          internal_note?: string | null
+          invoice_number?: string | null
+          issue_date?: string
+          last_reminder_at?: string | null
+          location_name?: string | null
+          notes?: string | null
+          paid_at?: string | null
+          pdf_url?: string | null
+          period_end?: string
+          period_start?: string
+          reminder_count?: number
+          reminder_fee_ore?: number
+          sent_at?: string | null
+          status?: string
+          subtotal_ore?: number
+          tenant_id?: string
+          total_ore?: number
+          updated_at?: string
+          vat_ore?: number
+          vat_rate?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       locations: {
         Row: {
           address: string | null
@@ -1495,6 +1634,71 @@ export type Database = {
           },
         ]
       }
+      signups: {
+        Row: {
+          company_name: string
+          contact_name: string
+          contacted_at: string | null
+          converted_at: string | null
+          converted_tenant_id: string | null
+          created_at: string
+          email: string
+          id: string
+          internal_note: string | null
+          message: string | null
+          num_locations: number
+          org_number: string | null
+          phone: string | null
+          source: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          company_name: string
+          contact_name: string
+          contacted_at?: string | null
+          converted_at?: string | null
+          converted_tenant_id?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          internal_note?: string | null
+          message?: string | null
+          num_locations?: number
+          org_number?: string | null
+          phone?: string | null
+          source?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          company_name?: string
+          contact_name?: string
+          contacted_at?: string | null
+          converted_at?: string | null
+          converted_tenant_id?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          internal_note?: string | null
+          message?: string | null
+          num_locations?: number
+          org_number?: string | null
+          phone?: string | null
+          source?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "signups_converted_tenant_id_fkey"
+            columns: ["converted_tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sms_send_log: {
         Row: {
           created_at: string
@@ -1799,6 +2003,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_superadmin: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "user" | "superadmin"
