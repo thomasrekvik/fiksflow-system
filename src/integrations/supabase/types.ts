@@ -221,6 +221,11 @@ export type Database = {
           accent_color: string | null
           address: string | null
           bank_account: string | null
+          billing_address: string | null
+          billing_city: string | null
+          billing_email: string | null
+          billing_mode: string
+          billing_postal_code: string | null
           booking_buffer_minutes: number
           city: string | null
           country: string | null
@@ -260,6 +265,11 @@ export type Database = {
           accent_color?: string | null
           address?: string | null
           bank_account?: string | null
+          billing_address?: string | null
+          billing_city?: string | null
+          billing_email?: string | null
+          billing_mode?: string
+          billing_postal_code?: string | null
           booking_buffer_minutes?: number
           city?: string | null
           country?: string | null
@@ -299,6 +309,11 @@ export type Database = {
           accent_color?: string | null
           address?: string | null
           bank_account?: string | null
+          billing_address?: string | null
+          billing_city?: string | null
+          billing_email?: string | null
+          billing_mode?: string
+          billing_postal_code?: string | null
           booking_buffer_minutes?: number
           city?: string | null
           country?: string | null
@@ -449,6 +464,8 @@ export type Database = {
           tenant_id: string | null
           updated_at: string
           warehouse_type: string
+          warranty_days: number | null
+          warranty_type: string | null
         }
         Insert: {
           available_all_locations?: boolean
@@ -467,6 +484,8 @@ export type Database = {
           tenant_id?: string | null
           updated_at?: string
           warehouse_type?: string
+          warranty_days?: number | null
+          warranty_type?: string | null
         }
         Update: {
           available_all_locations?: boolean
@@ -485,6 +504,8 @@ export type Database = {
           tenant_id?: string | null
           updated_at?: string
           warehouse_type?: string
+          warranty_days?: number | null
+          warranty_type?: string | null
         }
         Relationships: [
           {
@@ -1645,33 +1666,45 @@ export type Database = {
           contact_email: string | null
           contact_name: string | null
           created_at: string
+          discount_label: string | null
+          discount_type: string
+          discount_value: number
           id: string
           name: string
           plan: string
           slug: string | null
           status: string
+          subscription_price_ore: number
           updated_at: string
         }
         Insert: {
           contact_email?: string | null
           contact_name?: string | null
           created_at?: string
+          discount_label?: string | null
+          discount_type?: string
+          discount_value?: number
           id?: string
           name: string
           plan?: string
           slug?: string | null
           status?: string
+          subscription_price_ore?: number
           updated_at?: string
         }
         Update: {
           contact_email?: string | null
           contact_name?: string | null
           created_at?: string
+          discount_label?: string | null
+          discount_type?: string
+          discount_value?: number
           id?: string
           name?: string
           plan?: string
           slug?: string | null
           status?: string
+          subscription_price_ore?: number
           updated_at?: string
         }
         Relationships: []
@@ -1768,7 +1801,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "user"
+      app_role: "admin" | "user" | "superadmin"
       device_type: "mobil" | "PC" | "nettbrett" | "smartklokke"
     }
     CompositeTypes: {
@@ -1897,7 +1930,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "user"],
+      app_role: ["admin", "user", "superadmin"],
       device_type: ["mobil", "PC", "nettbrett", "smartklokke"],
     },
   },
