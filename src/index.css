@@ -2,95 +2,128 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Light mode — clean, bright workspace with deep blue + lime accents */
+    --background: 220 30% 98%;
+    --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 222 89% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 222 89% 65%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --accent-lime: 75 95% 55%;
+    --accent-lime-foreground: 222 80% 8%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --secondary: 220 20% 95%;
+    --secondary-foreground: 222 47% 11%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --muted: 220 20% 95%;
+    --muted-foreground: 220 9% 46%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --accent: 220 20% 95%;
+    --accent-foreground: 222 47% 11%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --radius: 0.5rem;
+    --border: 220 16% 90%;
+    --input: 220 16% 90%;
+    --ring: 222 89% 55%;
 
-    --sidebar-background: 0 0% 98%;
+    --radius: 0.875rem;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    /* Dark navy sidebar even in light mode — premium feel, mirrors website */
+    --sidebar-background: 222 47% 7%;
+    --sidebar-foreground: 210 30% 88%;
+    --sidebar-primary: 75 95% 55%;
+    --sidebar-primary-foreground: 222 80% 8%;
+    --sidebar-accent: 222 40% 14%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 222 35% 16%;
+    --sidebar-ring: 75 95% 55%;
 
-    --sidebar-primary: 240 5.9% 10%;
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
 
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --gradient-primary: linear-gradient(135deg, hsl(222 89% 55%) 0%, hsl(230 80% 35%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(75 95% 55%) 0%, hsl(75 90% 50%) 100%);
+    --gradient-mesh: radial-gradient(at 15% 10%, hsl(222 89% 55% / 0.28), transparent 50%),
+                     radial-gradient(at 85% 5%, hsl(75 95% 55% / 0.22), transparent 50%),
+                     radial-gradient(at 50% 50%, hsl(199 89% 60% / 0.15), transparent 60%),
+                     radial-gradient(at 90% 90%, hsl(230 80% 45% / 0.25), transparent 55%),
+                     radial-gradient(at 10% 95%, hsl(75 95% 55% / 0.18), transparent 50%);
+    --shadow-glow: 0 10px 40px -10px hsl(222 89% 55% / 0.4);
+    --shadow-lime-glow: 0 10px 40px -10px hsl(75 95% 55% / 0.4);
+    --shadow-elegant: 0 20px 60px -20px hsl(222 47% 11% / 0.15);
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
+    /* Dark mode — same palette as the FixFlow marketing site */
+    --background: 222 47% 5%;
     --foreground: 210 40% 98%;
 
-    --card: 222.2 84% 4.9%;
+    --card: 223 40% 9%;
     --card-foreground: 210 40% 98%;
 
-    --popover: 222.2 84% 4.9%;
+    --popover: 223 40% 9%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 222 89% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 222 89% 70%;
 
-    --secondary: 217.2 32.6% 17.5%;
+    --accent-lime: 75 95% 55%;
+    --accent-lime-foreground: 222 80% 8%;
+
+    --secondary: 223 35% 14%;
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 223 35% 14%;
+    --muted-foreground: 220 15% 65%;
 
-    --accent: 217.2 32.6% 17.5%;
+    --accent: 223 35% 14%;
     --accent-foreground: 210 40% 98%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 223 30% 18%;
+    --input: 223 30% 16%;
+    --ring: 75 95% 55%;
+
+    --sidebar-background: 222 50% 4%;
+    --sidebar-foreground: 210 30% 88%;
+    --sidebar-primary: 75 95% 55%;
+    --sidebar-primary-foreground: 222 80% 8%;
+    --sidebar-accent: 223 35% 12%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 223 30% 14%;
+    --sidebar-ring: 75 95% 55%;
+
+    --success: 142 71% 50%;
+    --success-foreground: 222 80% 8%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 222 80% 8%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(222 89% 60%) 0%, hsl(230 80% 30%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(75 95% 55%) 0%, hsl(75 90% 45%) 100%);
+    --gradient-mesh: radial-gradient(at 15% 10%, hsl(222 89% 60% / 0.45), transparent 50%),
+                     radial-gradient(at 85% 5%, hsl(75 95% 55% / 0.28), transparent 50%),
+                     radial-gradient(at 50% 45%, hsl(199 89% 55% / 0.22), transparent 60%),
+                     radial-gradient(at 90% 95%, hsl(262 83% 60% / 0.3), transparent 55%),
+                     radial-gradient(at 10% 90%, hsl(75 95% 55% / 0.22), transparent 50%);
+    --shadow-glow: 0 10px 40px -10px hsl(222 89% 60% / 0.5);
+    --shadow-lime-glow: 0 10px 40px -10px hsl(75 95% 55% / 0.35);
+    --shadow-elegant: 0 20px 60px -20px hsl(0 0% 0% / 0.5);
   }
 }
 
@@ -101,5 +134,308 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
   }
 }
+
+/* ============================================
+   App-wide premium utilities — Deep Blue + Lime
+   Used across admin, login, POS, dashboard
+   ============================================ */
+@layer utilities {
+  .bg-mesh {
+    background-image: var(--gradient-mesh);
+  }
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+  .bg-gradient-accent {
+    background-image: var(--gradient-accent);
+  }
+  .text-gradient-primary {
+    background: linear-gradient(120deg, hsl(var(--foreground)) 0%, hsl(var(--foreground)) 35%, hsl(var(--accent-lime)) 70%, hsl(var(--primary) / 0.9) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-lime-glow { box-shadow: var(--shadow-lime-glow); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+
+  .glass-card {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid hsl(var(--border) / 0.6);
+  }
+  .dark .glass-card {
+    background: hsl(var(--card) / 0.5);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .lime-accent {
+    color: hsl(var(--accent-lime));
+  }
+  .bg-lime-accent {
+    background-color: hsl(var(--accent-lime));
+    color: hsl(var(--accent-lime-foreground));
+  }
+  .border-lime {
+    border-color: hsl(var(--accent-lime) / 0.4);
+  }
+
+  .btn-glow {
+    background: var(--gradient-accent);
+    color: hsl(var(--accent-lime-foreground));
+    box-shadow: 0 0 0 1px hsl(var(--accent-lime) / 0.5), var(--shadow-lime-glow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-glow:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px hsl(var(--accent-lime) / 0.7), 0 14px 50px -10px hsl(var(--accent-lime) / 0.55);
+  }
+
+  /* Static mesh background blobs — no animation for snappy input response */
+  .app-mesh {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .app-mesh::before,
+  .app-mesh::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+  }
+  .app-mesh::before {
+    width: 50vw; height: 50vw;
+    left: -10vw; top: -15vw;
+    background: radial-gradient(circle at 30% 30%, hsl(var(--primary) / 0.7), transparent 60%);
+  }
+  .app-mesh::after {
+    width: 40vw; height: 40vw;
+    right: -10vw; bottom: -15vw;
+    background: radial-gradient(circle at 60% 40%, hsl(var(--accent-lime) / 0.45), transparent 60%);
+  }
+
+  /* Subtle grid overlay for premium tech feel */
+  .app-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(hsl(var(--foreground) / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--foreground) / 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+    pointer-events: none;
+  }
+
+  .pulse-ring {
+    animation: pulse-ring 2s ease-out infinite;
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 hsl(var(--accent-lime) / 0.6); }
+    100% { box-shadow: 0 0 0 14px hsl(var(--accent-lime) / 0); }
+  }
+}
+
+/* ============================================
+   FixFlow marketing site — scoped design system
+   Deep blue + lime, dark, animated, "WOW" feel
+   ============================================ */
+.fixflow {
+  --ff-bg: 222 47% 5%;
+  --ff-bg-2: 224 50% 8%;
+  --ff-surface: 223 40% 11%;
+  --ff-surface-2: 223 35% 15%;
+  --ff-border: 223 30% 20%;
+  --ff-border-strong: 223 30% 28%;
+  --ff-fg: 210 40% 98%;
+  --ff-muted: 220 15% 65%;
+  --ff-blue: 222 89% 55%;
+  --ff-blue-deep: 230 80% 35%;
+  --ff-lime: 75 95% 55%;
+  --ff-lime-soft: 75 90% 65%;
+
+  background: hsl(var(--ff-bg));
+  color: hsl(var(--ff-fg));
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+  -webkit-font-smoothing: antialiased;
+}
+
+.fixflow .ff-text-muted { color: hsl(var(--ff-muted)); }
+.fixflow .ff-border { border-color: hsl(var(--ff-border)); }
+.fixflow .ff-surface { background: hsl(var(--ff-surface)); }
+
+.fixflow .ff-gradient-text {
+  background: linear-gradient(120deg,
+    hsl(var(--ff-fg)) 0%,
+    hsl(var(--ff-fg)) 40%,
+    hsl(var(--ff-lime)) 65%,
+    hsl(var(--ff-blue) / 0.9) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.fixflow .ff-lime-text { color: hsl(var(--ff-lime)); }
+
+/* Animated mesh gradient background */
+.fixflow .ff-mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.fixflow .ff-mesh::before,
+.fixflow .ff-mesh::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.fixflow .ff-mesh::before {
+  width: 60vw; height: 60vw;
+  left: -10vw; top: -15vw;
+  background: radial-gradient(circle at 30% 30%, hsl(var(--ff-blue) / 0.9), transparent 60%);
+  animation: ff-float-a 18s ease-in-out infinite;
+}
+.fixflow .ff-mesh::after {
+  width: 50vw; height: 50vw;
+  right: -10vw; top: 10vw;
+  background: radial-gradient(circle at 60% 40%, hsl(var(--ff-lime) / 0.55), transparent 60%);
+  animation: ff-float-b 22s ease-in-out infinite;
+}
+.fixflow .ff-mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  background: radial-gradient(circle, hsl(var(--ff-blue-deep) / 0.9), transparent 70%);
+  width: 40vw; height: 40vw;
+  left: 30vw; bottom: -20vw;
+  animation: ff-float-c 26s ease-in-out infinite;
+}
+
+@keyframes ff-float-a {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(8vw,6vw) scale(1.1); }
+}
+@keyframes ff-float-b {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(-10vw,8vw) scale(1.15); }
+}
+@keyframes ff-float-c {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(-6vw,-10vw) scale(1.1); }
+}
+
+/* Subtle grid overlay */
+.fixflow .ff-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(hsl(var(--ff-fg) / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--ff-fg) / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+  pointer-events: none;
+}
+
+/* Floating 3D card */
+.fixflow .ff-float-card {
+  transform-style: preserve-3d;
+  animation: ff-float-card 8s ease-in-out infinite;
+  box-shadow:
+    0 20px 60px -20px hsl(var(--ff-blue) / 0.4),
+    0 40px 100px -40px hsl(var(--ff-lime) / 0.25),
+    0 0 0 1px hsl(var(--ff-fg) / 0.06) inset;
+}
+.fixflow .ff-float-card-2 { animation-delay: -2s; }
+.fixflow .ff-float-card-3 { animation-delay: -4s; }
+
+@keyframes ff-float-card {
+  0%, 100% { transform: translateY(0) rotateX(8deg) rotateY(-12deg); }
+  50% { transform: translateY(-14px) rotateX(6deg) rotateY(-10deg); }
+}
+
+.fixflow .ff-glow-btn {
+  position: relative;
+  background: linear-gradient(135deg, hsl(var(--ff-lime)) 0%, hsl(75 90% 50%) 100%);
+  color: hsl(222 80% 8%);
+  font-weight: 600;
+  box-shadow:
+    0 0 0 1px hsl(var(--ff-lime) / 0.5),
+    0 10px 40px -10px hsl(var(--ff-lime) / 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.fixflow .ff-glow-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px hsl(var(--ff-lime) / 0.7),
+    0 20px 60px -10px hsl(var(--ff-lime) / 0.8);
+}
+
+.fixflow .ff-ghost-btn {
+  background: hsl(var(--ff-fg) / 0.05);
+  color: hsl(var(--ff-fg));
+  border: 1px solid hsl(var(--ff-fg) / 0.12);
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+}
+.fixflow .ff-ghost-btn:hover {
+  background: hsl(var(--ff-fg) / 0.1);
+  border-color: hsl(var(--ff-fg) / 0.25);
+}
+
+.fixflow .ff-card {
+  background: linear-gradient(180deg, hsl(var(--ff-surface)) 0%, hsl(var(--ff-bg-2)) 100%);
+  border: 1px solid hsl(var(--ff-border));
+  border-radius: 20px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.fixflow .ff-card:hover {
+  border-color: hsl(var(--ff-lime) / 0.35);
+  transform: translateY(-4px);
+}
+
+.fixflow .ff-chip {
+  background: hsl(var(--ff-fg) / 0.05);
+  border: 1px solid hsl(var(--ff-fg) / 0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* Reveal on mount */
+@keyframes ff-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fixflow .ff-rise { animation: ff-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.fixflow .ff-rise-d1 { animation-delay: 0.1s; }
+.fixflow .ff-rise-d2 { animation-delay: 0.25s; }
+.fixflow .ff-rise-d3 { animation-delay: 0.4s; }
+.fixflow .ff-rise-d4 { animation-delay: 0.55s; }
+
+/* Marquee */
+@keyframes ff-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.fixflow .ff-marquee { animation: ff-marquee 40s linear infinite; }
+
+/* Pulse ring */
+@keyframes ff-pulse-ring {
+  0% { box-shadow: 0 0 0 0 hsl(var(--ff-lime) / 0.6); }
+  100% { box-shadow: 0 0 0 14px hsl(var(--ff-lime) / 0); }
+}
+.fixflow .ff-pulse-dot { animation: ff-pulse-ring 2s ease-out infinite; }
