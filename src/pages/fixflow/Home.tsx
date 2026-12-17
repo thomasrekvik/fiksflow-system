@@ -40,7 +40,7 @@ export default function FiksFlowHome() {
             </p>
 
             <div className="ff-rise ff-rise-d3 mt-12 flex flex-wrap items-center justify-center gap-4">
-              <Link to="/contact" className="ff-glow-btn inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm">
+              <Link to="/checkout" className="ff-glow-btn inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm">
                 {t("cta.test")} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to="/features" className="ff-ghost-btn inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium">
@@ -632,7 +632,7 @@ export default function FiksFlowHome() {
               {t("cta.run.1")}<br/><span className="ff-gradient-text">{t("cta.run.2")}</span>
             </h2>
             <p className="mt-6 text-lg ff-text-muted">{t("cta.run.sub")}</p>
-            <Link to="/contact" className="ff-glow-btn mt-10 inline-flex items-center gap-2 rounded-full px-8 py-4 text-sm">
+            <Link to="/checkout" className="ff-glow-btn mt-10 inline-flex items-center gap-2 rounded-full px-8 py-4 text-sm">
               {t("cta.test")} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
